@@ -5,6 +5,8 @@
 ![Rust 2024](https://img.shields.io/badge/rust-2024_edition-dea584?logo=rust&logoColor=white)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)
 
+<sub><b>Toolkit:</b> <a href="https://github.com/sheratonc/pe-walker">pe-walker</a> · <a href="https://github.com/sheratonc/pe-diff">pe-diff</a> · <a href="https://github.com/sheratonc/rtti-dump">rtti-dump</a> · <a href="https://github.com/sheratonc/vtable-dump">vtable-dump</a> · <a href="https://github.com/sheratonc/pattern-scan">pattern-scan</a> · <b>unwind-map</b> · <a href="https://github.com/sheratonc/rich-header">rich-header</a> · <a href="https://github.com/sheratonc/insn-len">insn-len</a> · <a href="https://github.com/sheratonc/clr-meta">clr-meta</a></sub>
+
 **Recover function boundaries from stripped Linux ELF binaries, using the unwind tables that `strip` can't remove.**
 
 `strip` deletes a binary's symbol table, but it has to leave `.eh_frame` alone: C++ exceptions, Rust panics, `backtrace(3)`, profilers and debuggers all need it at run time. Every Frame Description Entry in that table records the exact start and end of one function. `unwind-map` decodes those entries and gives you a function map of the stripped binary: exact boundaries, no disassembly heuristics, in milliseconds.
